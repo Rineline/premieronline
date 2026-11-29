@@ -1,5 +1,6 @@
 using Microsoft.Playwright;
 using PlaywrightTests.Config;
+using static Microsoft.Playwright.Assertions;
 
 namespace PlaywrightTests.Pages;
 public class HomePage
@@ -11,5 +12,11 @@ public class HomePage
     }
 
     public async Task OpenAsync()=>await _page.GotoAsync($"{TestConfig.BaseUrl}/");
+
+    public async Task HomeTitleAsync()
+    {
+        await Expect(_page).ToHaveTitleAsync("Premier Online - leading provider of online event registration for sports events");
+    }
+    
 }
 

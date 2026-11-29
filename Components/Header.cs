@@ -1,6 +1,7 @@
-using System.Diagnostics.CodeAnalysis;
+using static Microsoft.Playwright.Assertions;
+using PlaywrightTests.Config;
 using Microsoft.Playwright;
- 
+
 namespace PlaywrightTests.Components;
  
 public class HeaderComponent
@@ -11,8 +12,7 @@ public class HeaderComponent
     }
  
     public ILocator Root { get; }
-    private static string Base => TestConfig.BaseUrl;
- 
+
     
     public ILocator Logo => Root.Locator("a.uk-logo");
     public ILocator LogoImage => Logo.GetByRole(AriaRole.Img);
@@ -32,7 +32,7 @@ public class HeaderComponent
  
     public async Task CheckLogoAsync()
     {
-        await Expect(Logo).ToBeVisibleAsync;
+        await Expect(Logo).ToBeVisibleAsync();
         await Expect(LogoImage).ToHaveAttributeAsync("alt", "Premiere Online");
         await Expect(LogoImage).ToHaveAttributeAsync("src", "Base/assets/img/logo.svg");
     } 
@@ -50,7 +50,7 @@ public class HeaderComponent
         await Expect(CreateAccountButton).ToHaveAttributeAsync("href", "https://www.premieronline.com/action/register");
     }
     
-            public async Task ClickSingInButton()
+        public async Task ClickSingInButton()
     {
         await SignInButton.ClickAsync();
         await Expect(SignInButton).ToHaveAttributeAsync("href", "https://www.premieronline.com/action/dologin");
@@ -58,7 +58,7 @@ public class HeaderComponent
 
         public async Task CheckSearchAsync()
     {
-        await Expect(Search).ToBeVisibleAsync;
+        await Expect(Search).ToBeVisibleAsync();
     } 
 
             public async Task CheckSearchInputAsync()
