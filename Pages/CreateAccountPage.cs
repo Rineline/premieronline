@@ -2,25 +2,31 @@ using Microsoft.Playwright;
 using PlaywrightTests.Components;
 using PlaywrightTests.Data;
 using static Microsoft.Playwright.Assertions;
+using PlaywrightTests.Utils;
+
+
 
 
 namespace PlaywrightTests.Pages;
 
-public class CreateAccountPage
+public class CreateAccountPage: BasePage
 {
     private readonly IPage _page;
     private readonly ILocator _form;
 
     public CreateAccountPage(IPage page)
+    : base(page, TestLogger.For<CreateAccountPage>())
+ 
     {
         _page = page;
         _form = page.Locator("form[action$='create_profile.php']");
 
-        Email = new TextFieldComponent(_form.Locator("#email"));
-        FirstName = new TextFieldComponent(_form.Locator("#first_name"));
-        LastName = new TextFieldComponent(_form.Locator("#last_name"));
-        Password = new PasswordFieldComponent(_form.Locator("#password"));
-        PasswordRepeat = new PasswordFieldComponent(_form.Locator("#password_repeat"));
+        //Email = new TextFieldComponent(_form.Locator("#email", "Email"));
+        Email = new TextFieldComponent(page, _form.Locator("#email"), "Email");
+        FirstName = new TextFieldComponent(page, _form.Locator("#first_name"), "FirstName");
+        LastName = new TextFieldComponent(page, _form.Locator("#last_name"), "LastName");
+        Password = new PasswordFieldComponent(page, _form.Locator("#password"), "Password");
+        PasswordRepeat = new PasswordFieldComponent(page, _form.Locator("#password_repeat"), "Password_repeat");
         ContinueButton = _form.GetByRole(AriaRole.Button, new() { Name = "Continue" });
     }
 
@@ -41,18 +47,19 @@ public class CreateAccountPage
         await PasswordRepeat.FillAsync(password);
     }
 
-    public async Task ClickContinueAsync() => await ContinueButton.ClickAsync();
+    public Task ClickContinueAsync()=> ClickAsync(ContinueButton, "Continue button");
+   
 
 
     public async Task ShouldBeVisibleAsync()
     {
-        await Expect(_form).ToBeVisibleAsync();
+        await base.ShouldBeVisibleAsync(_form, "Registration form");
         await Email.ShouldBeVisibleAsync();
         await FirstName.ShouldBeVisibleAsync();
         await LastName.ShouldBeVisibleAsync();
         await Password.ShouldBeVisibleAsync();
         await PasswordRepeat.ShouldBeVisibleAsync();
-        await Expect(ContinueButton).ToBeVisibleAsync();
+        await base.ShouldBeVisibleAsync(ContinueButton, "Continue button");
     }
 
     public async Task ShouldHavePlaceholdersAsync()
@@ -74,5 +81,5 @@ public class CreateAccountPage
     }
 
     public async Task ShouldContinueButtonBeEnabledAsync()
-        => await Expect(ContinueButton).ToBeEnabledAsync();
+        => await base.ShouldBeEnabledAsync(ContinueButton, "ContinueButton");
 }

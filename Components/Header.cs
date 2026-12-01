@@ -1,12 +1,15 @@
 using static Microsoft.Playwright.Assertions;
 using PlaywrightTests.Config;
 using Microsoft.Playwright;
+using PlaywrightTests.Pages;
+using PlaywrightTests.Utils;
 
 namespace PlaywrightTests.Components;
  
-public class HeaderComponent
+public class HeaderComponent: BasePage
 {
     public HeaderComponent(IPage page)
+    : base(page, TestLogger.For<HeaderComponent>())
     {
         Root = page.Locator(".uk-navbar-container").First;
     }
@@ -46,7 +49,7 @@ public class HeaderComponent
 
         public async Task ClickCreateAccountButton()
     {
-        await CreateAccountButton.ClickAsync();
+        await ClickAsync(CreateAccountButton, "CreateAccountButton");
         await Expect(CreateAccountButton).ToHaveAttributeAsync("href", "https://www.premieronline.com/action/register");
     }
     

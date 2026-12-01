@@ -4,6 +4,7 @@ using PlaywrightTests.Pages;
 using PlaywrightTests.Components;
 using PlaywrightTests.Helper;
 
+
 namespace PlaywrightTests.Tests;
 
 [TestFixture]
@@ -43,15 +44,8 @@ public class CreateAccountTests : PageTest
               user.Password);
 
         await _create.ShouldHaveFormValuesAsync(user);
-        await _create.ShouldContinueButtonBeEnabledAsync();
+        await _create.ShouldBeVisibleAsync();
 
-
-        TestContext.Out.WriteLine("Registration form data:");
-        TestContext.Out.WriteLine($"Email: {user.Email}");
-        TestContext.Out.WriteLine($"First Name: {user.FirstName}");
-        TestContext.Out.WriteLine($"Last Name: {user.LastName}");
-        TestContext.Out.WriteLine($"Password: {user.Password}");
-        TestContext.Out.WriteLine($"Repeat Password: {user.Password}");
     }
 
     [Test]
@@ -67,12 +61,6 @@ public class CreateAccountTests : PageTest
         await _create.ShouldHaveFormValuesAsync(user);
         await _create.ShouldContinueButtonBeEnabledAsync();
 
-        TestContext.Out.WriteLine("Registration form data:");
-        TestContext.Out.WriteLine($"Email: {user.Email}");
-        TestContext.Out.WriteLine($"First Name: {user.FirstName}");
-        TestContext.Out.WriteLine($"Last Name: {user.LastName}");
-        TestContext.Out.WriteLine($"Password: {user.Password}");
-        TestContext.Out.WriteLine($"Repeat Password: {user.Password}");
     }
 
     [Test]
