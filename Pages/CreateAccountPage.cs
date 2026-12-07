@@ -21,7 +21,6 @@ public class CreateAccountPage: BasePage
         _page = page;
         _form = page.Locator("form[action$='create_profile.php']");
 
-        //Email = new TextFieldComponent(_form.Locator("#email", "Email"));
         Email = new TextFieldComponent(page, _form.Locator("#email"), "Email");
         FirstName = new TextFieldComponent(page, _form.Locator("#first_name"), "FirstName");
         LastName = new TextFieldComponent(page, _form.Locator("#last_name"), "LastName");
