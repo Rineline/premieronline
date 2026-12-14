@@ -17,13 +17,14 @@ public class PasswordFieldComponent : BasePage
        : base(page, TestLogger.For<PasswordFieldComponent>())
     {
         Input = input;
-        Container = input.Locator("xpath=..");
+        Container = input.Locator("xpath=../..");
         ElementName = elementName;
     }
 
     public ILocator Input { get; }
     private ILocator Container { get; }
-    public ILocator ToggleButton => Container.Locator(".togglePassword");
+    public ILocator ToggleButton =>
+    Container.GetByRole(AriaRole.Button);
 
     public async Task FillAsync(string value)
      => await base.FillAsync(

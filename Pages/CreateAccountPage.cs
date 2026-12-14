@@ -9,23 +9,35 @@ using PlaywrightTests.Utils;
 
 namespace PlaywrightTests.Pages;
 
-public class CreateAccountPage: BasePage
+public class CreateAccountPage : BasePage
 {
     private readonly IPage _page;
     private readonly ILocator _form;
 
     public CreateAccountPage(IPage page)
     : base(page, TestLogger.For<CreateAccountPage>())
- 
+
     {
         _page = page;
-        _form = page.Locator("form[action$='create_profile.php']");
+        _form = page.Locator("form").Filter(new()
+        {
+            Has = page.Locator("input[name='repeatPassword']")
+        });
 
-        Email = new TextFieldComponent(page, _form.Locator("#email"), "Email");
-        FirstName = new TextFieldComponent(page, _form.Locator("#first_name"), "FirstName");
-        LastName = new TextFieldComponent(page, _form.Locator("#last_name"), "LastName");
-        Password = new PasswordFieldComponent(page, _form.Locator("#password"), "Password");
-        PasswordRepeat = new PasswordFieldComponent(page, _form.Locator("#password_repeat"), "Password_repeat");
+        Email = new TextFieldComponent(
+        page, _form.Locator("input[name='email']"), "Email");
+
+        FirstName = new TextFieldComponent(
+            page, _form.Locator("input[name='firstName']"), "FirstName");
+
+        LastName = new TextFieldComponent(
+            page, _form.Locator("input[name='lastName']"), "LastName");
+
+        Password = new PasswordFieldComponent(
+            page, _form.Locator("input[name='password']"), "Password");
+
+        PasswordRepeat = new PasswordFieldComponent(
+            page, _form.Locator("input[name='repeatPassword']"), "Password_repeat");
         ContinueButton = _form.GetByRole(AriaRole.Button, new() { Name = "Continue" });
     }
 
@@ -46,8 +58,8 @@ public class CreateAccountPage: BasePage
         await PasswordRepeat.FillAsync(password);
     }
 
-    public Task ClickContinueAsync()=> ClickAsync(ContinueButton, "Continue button");
-   
+    public Task ClickContinueAsync() => ClickAsync(ContinueButton, "Continue button");
+
 
 
     public async Task ShouldBeVisibleAsync()

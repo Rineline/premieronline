@@ -157,4 +157,18 @@ public abstract class BasePage
         Logger.LogInformation("Expect URL -> '{Url}'", urlPattern);
         await Expect(Page).ToHaveURLAsync(new Regex(urlPattern));
     }
+
+    protected async Task ShouldHaveAttributeAsync(
+    ILocator locator,
+    string attribute,
+    string expected,
+    string elementName)
+    {
+        Logger.LogInformation(
+            "Expect attribute -> '{Element}', '{Attribute}' == '{Value}'",
+            elementName, attribute, expected);
+
+        await Expect(locator)
+            .ToHaveAttributeAsync(attribute, expected);
+    }
 }
