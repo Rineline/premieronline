@@ -17,7 +17,13 @@ public class WebTablesPage : BasePage
         SearchBox = page.Locator("#searchBox");
 
 
-        Rows = page.Locator(".rt-tbody .rt-tr").Filter(new() { Has = page.Locator("span[title='Edit']") });
+        Table = page.GetByRole(AriaRole.Table);
+
+        Rows = Table.GetByRole(AriaRole.Row)
+            .Filter(new()
+            {
+                Has = page.GetByRole(AriaRole.Cell)
+            });
 
         Modal = page.Locator(".modal-content");
         FirstName = Modal.Locator("#firstName");
@@ -30,6 +36,7 @@ public class WebTablesPage : BasePage
         CloseButton = Modal.GetByRole(AriaRole.Button, new() { Name = "Close" });
     }
 
+    public ILocator Table { get; }
     public ILocator AddButton { get; }
     public ILocator SearchBox { get; }
     public ILocator Rows { get; }
@@ -46,8 +53,13 @@ public class WebTablesPage : BasePage
     // ───────────── Локатори ─────────────
 
     private ILocator RowByText(string text) => Rows.Filter(new() { HasText = text });
-    private ILocator Cell(ILocator row, int index) => row.Locator(".rt-td").Nth(index);
-    private ILocator Header(string name) => Page.Locator(".rt-th").Filter(new() { HasText = name });
+    private ILocator Cell(ILocator row, int index) => row.GetByRole(AriaRole.Cell).Nth(index);
+    private ILocator Header(string name)
+    => Table.GetByRole(AriaRole.Columnheader, new()
+    {
+        Name = name,
+        Exact = true
+    });
 
     // ───────────── Навігація ─────────────
 
@@ -65,6 +77,7 @@ public class WebTablesPage : BasePage
             """);
 
         await ShouldBeVisibleAsync(AddButton, "Add button");
+        await ShouldBeVisibleAsync(Table, "Web table");
     }
 
     // ───────────── Дії ─────────────
@@ -109,11 +122,8 @@ public class WebTablesPage : BasePage
     public Task SearchAsync(string text)
         => FillAsync(SearchBox, text, "Search");
 
-    public async Task SortByAsync(string column)
-    {
-        await ClickAsync(Header(column), $"Sort by '{column}'");
-        await Expect(Header(column)).ToHaveClassAsync(new Regex("-sort-asc"));
-    }
+    public Task SortByAsync(string column)
+      => ClickAsync(Header(column), $"Sort by '{column}'");
 
     public async Task OpenAddFormAsync()
     {
@@ -132,10 +142,11 @@ public class WebTablesPage : BasePage
 
     // ───────────── Перевірки ─────────────
 
-    public Task ShouldHaveRowsCountAsync(int count)
+    public async Task ShouldHaveRowsCountAsync(int count)
     {
         Logger.LogInformation("Expect rows count -> {Count}", count);
-        return Expect(Rows).ToHaveCountAsync(count);
+        await ShouldBeVisibleAsync(Table, "Web table");
+        await Expect(Rows).ToHaveCountAsync(count);
     }
 
     public async Task ShouldHaveRecordAsync(UserRecord user)
@@ -152,10 +163,11 @@ public class WebTablesPage : BasePage
         await Expect(Cell(row, 5)).ToHaveTextAsync(user.Department);
     }
 
-    public Task ShouldNotHaveRecordAsync(string rowText)
+    public async Task ShouldNotHaveRecordAsync(string rowText)
     {
         Logger.LogInformation("Expect no record -> '{Text}'", rowText);
-        return Expect(RowByText(rowText)).ToHaveCountAsync(0);
+        await ShouldBeVisibleAsync(Table, "Web table");
+        await Expect(RowByText(rowText)).ToHaveCountAsync(0);
     }
 
     public Task ShouldFormBeOpenAsync() => Expect(Modal).ToBeVisibleAsync();
@@ -172,7 +184,15 @@ public class WebTablesPage : BasePage
 
     public async Task<List<string>> GetColumnValuesAsync(int columnIndex)
     {
-        var texts = await Rows.Locator($".rt-td:nth-child({columnIndex + 1})").AllInnerTextsAsync();
-        return texts.Select(t => t.Trim()).Where(t => t.Length > 0).ToList();
+        var values = new List<string>();
+        var rows = await Rows.AllAsync();
+
+        foreach (var row in rows)
+        {
+            var text = await Cell(row, columnIndex).InnerTextAsync();
+            values.Add(text.Trim());
+        }
+
+        return values;
     }
 }

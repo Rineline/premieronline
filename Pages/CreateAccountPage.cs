@@ -57,11 +57,7 @@ public class CreateAccountPage : BasePage
         await Password.FillAsync(password);
         await PasswordRepeat.FillAsync(password);
     }
-
     public Task ClickContinueAsync() => ClickAsync(ContinueButton, "Continue button");
-
-
-
     public async Task ShouldBeVisibleAsync()
     {
         await base.ShouldBeVisibleAsync(_form, "Registration form");

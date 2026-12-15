@@ -1,0 +1,7 @@
+{
+  "formatters": {
+    "html": {
+      "outputFilePath": "reports/reqnroll_report.html"
+    }
+  }
+}

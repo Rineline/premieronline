@@ -119,6 +119,7 @@ public class WebTablesTests: BaseTest
         await _table.SortByAsync("First Name");
  
         var names = await _table.GetColumnValuesAsync(0);
+        Assert.That(names, Has.Count.EqualTo(3));
         Assert.That(names, Is.EqualTo(names.OrderBy(n => n, StringComparer.Ordinal).ToList()));
     }
 }
