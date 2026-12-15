@@ -68,7 +68,7 @@ public abstract class ApiTestBase
  
         Anonymous = await _playwright.APIRequest.NewContextAsync(new() { BaseURL = BaseUrl });
  
-        TestContext.WriteLine($"Testing API endpoint: {BaseUrl}{Posts}");
+        TestContext.Out.WriteLine($"Testing API endpoint: {BaseUrl}{Posts}");
 
     }
  
@@ -162,7 +162,7 @@ private static void AssertWpDateFormat(JsonElement post, string field)
 
         Assert.That(body.GetProperty("status").GetString(), Is.EqualTo("publish"));
 
-        TestContext.WriteLine($"Created post ID: {_createdPostId}");
+        TestContext.Out.WriteLine($"Created post ID: {_createdPostId}");
 
     }
  
@@ -432,7 +432,7 @@ public class ValidationTests : ApiTestBase
 
         Assert.That(body.GetProperty("code").GetString(), Is.EqualTo("rest_invalid_param"));
 
-        TestContext.WriteLine($"Validation response: {body}");
+        TestContext.Out.WriteLine($"Validation response: {body}");
 
     }
  
@@ -538,11 +538,11 @@ public class PerformanceTests : ApiTestBase
  
         await Expect(response).ToBeOKAsync();
 
-        TestContext.WriteLine($"GET all posts response time: {ms}ms");
+        TestContext.Out.WriteLine($"GET all posts response time: {ms}ms");
 
         Assert.That(ms, Is.LessThan(2000));
 
-        if (ms > 1000) TestContext.WriteLine($"Warning: response time {ms}ms exceeds 1 second");
+        if (ms > 1000) TestContext.Out.WriteLine($"Warning: response time {ms}ms exceeds 1 second");
 
     }
  
@@ -554,11 +554,11 @@ public class PerformanceTests : ApiTestBase
 
         var (_, ms) = await Measure(() => Anonymous.GetAsync($"{Posts}/1"));
  
-        TestContext.WriteLine($"GET single post response time: {ms}ms");
+        TestContext.Out.WriteLine($"GET single post response time: {ms}ms");
 
         Assert.That(ms, Is.LessThan(1500));
 
-        if (ms > 800) TestContext.WriteLine($"Warning: single post response time {ms}ms exceeds 800ms");
+        if (ms > 800) TestContext.Out.WriteLine($"Warning: single post response time {ms}ms exceeds 800ms");
 
     }
  
@@ -578,7 +578,7 @@ public class PerformanceTests : ApiTestBase
  
         await Expect(response).ToBeOKAsync();
 
-        TestContext.WriteLine($"POST create post response time: {ms}ms");
+        TestContext.Out.WriteLine($"POST create post response time: {ms}ms");
 
         Assert.That(ms, Is.LessThan(3000));
  
@@ -608,7 +608,7 @@ public class PerformanceTests : ApiTestBase
  
             await Expect(response).ToBeOKAsync();
 
-            TestContext.WriteLine($"PUT update post response time: {ms}ms");
+            TestContext.Out.WriteLine($"PUT update post response time: {ms}ms");
 
             Assert.That(ms, Is.LessThan(3000));
 
@@ -636,7 +636,7 @@ public class PerformanceTests : ApiTestBase
  
         await Expect(response).ToBeOKAsync();
 
-        TestContext.WriteLine($"DELETE post response time: {ms}ms");
+        TestContext.Out.WriteLine($"DELETE post response time: {ms}ms");
 
         Assert.That(ms, Is.LessThan(2000));
 
@@ -666,15 +666,15 @@ public class PerformanceTests : ApiTestBase
 
         var avg = times.Average();
  
-        TestContext.WriteLine("Concurrent requests stats:");
+        TestContext.Out.WriteLine("Concurrent requests stats:");
 
-        TestContext.WriteLine($"  - Average: {avg:F2}ms");
+        TestContext.Out.WriteLine($"  - Average: {avg:F2}ms");
 
-        TestContext.WriteLine($"  - Min: {times.Min()}ms");
+        TestContext.Out.WriteLine($"  - Min: {times.Min()}ms");
 
-        TestContext.WriteLine($"  - Max: {times.Max()}ms");
+        TestContext.Out.WriteLine($"  - Max: {times.Max()}ms");
 
-        TestContext.WriteLine($"  - All times: {string.Join(", ", times)}ms");
+        TestContext.Out.WriteLine($"  - All times: {string.Join(", ", times)}ms");
  
         Assert.That(avg, Is.LessThan(2500));
 
@@ -708,13 +708,13 @@ public class PerformanceTests : ApiTestBase
 
         var avg = times.Average();
  
-        TestContext.WriteLine($"Sequential load test ({count} requests):");
+        TestContext.Out.WriteLine($"Sequential load test ({count} requests):");
 
-        TestContext.WriteLine($"  - Total time: {total.ElapsedMilliseconds}ms");
+        TestContext.Out.WriteLine($"  - Total time: {total.ElapsedMilliseconds}ms");
 
-        TestContext.WriteLine($"  - Average per request: {avg:F2}ms");
+        TestContext.Out.WriteLine($"  - Average per request: {avg:F2}ms");
 
-        TestContext.WriteLine($"  - Requests per second: {count / total.Elapsed.TotalSeconds:F2}");
+        TestContext.Out.WriteLine($"  - Requests per second: {count / total.Elapsed.TotalSeconds:F2}");
  
         Assert.That(avg, Is.LessThan(2000));
 
@@ -742,11 +742,11 @@ public class PerformanceTests : ApiTestBase
 
         }
  
-        TestContext.WriteLine("Response time by page size:");
+        TestContext.Out.WriteLine("Response time by page size:");
 
         foreach (var r in results)
 
-            TestContext.WriteLine($"  - {r.Size} posts: {r.Ms}ms");
+            TestContext.Out.WriteLine($"  - {r.Size} posts: {r.Ms}ms");
  
         foreach (var r in results)
 
