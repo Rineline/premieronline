@@ -29,7 +29,8 @@ public sealed class PlaywrightHooks
 
         try
         {
-            if (failed && _fixture.HasOpenPage)
+            await _fixture.SaveArtifactsAsync(failed);
+            if (failed && _fixture.HasOpenPage && PlaywrightTests.Utils.FailureArtifacts.Enabled)
             {
                 try
                 {

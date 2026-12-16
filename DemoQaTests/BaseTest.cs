@@ -15,44 +15,25 @@ public abstract class BaseTest
     public async Task OneTimeSetUp()
     {
         _playwright = await Playwright.CreateAsync();
-        _browser = await _playwright.Chromium.LaunchAsync(new() { Headless = true });
+        _browser = await _playwright[Environment.GetEnvironmentVariable("PLAYWRIGHT_BROWSER") ?? "chromium"].LaunchAsync(new() { Headless = true });
     }
  
     [SetUp]
     public async Task SetUp()
     {
-        Context = await _browser.NewContextAsync();
+        Context = await _browser.NewContextAsync(Utils.FailureArtifacts.Options());
  
-        // await Context.Tracing.StartAsync(new()
-        // {
-        //     Screenshots = true,
-        //     Snapshots = true,
-        //     Sources = true,      
-        //     Title = TestContext.CurrentContext.Test.Name
-        // });
- 
+        await Utils.FailureArtifacts.StartAsync(Context);
+
         Page = await Context.NewPageAsync();
     }
  
     [TearDown]
     public async Task TearDown()
     {
-        // var failed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
- 
-        // if (failed)
-        // {
-        //     var name = string.Concat(TestContext.CurrentContext.Test.Name
-        //         .Split(Path.GetInvalidFileNameChars()));
-        //     var path = Path.Combine("traces", $"{name}_{DateTime.Now:HHmmss}.zip");
- 
-        //     await Context.Tracing.StopAsync(new() { Path = path });
-        //     TestContext.AddTestAttachment(path);   
-        // }
-        // else
-        // {
-        //     await Context.Tracing.StopAsync();     
-        // }
- 
+        await Utils.FailureArtifacts.FinishAsync(Context, Page,
+            TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed);
+
         await Context.CloseAsync();
     }
  

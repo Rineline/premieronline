@@ -7,7 +7,7 @@ using PlaywrightTests.Components;
 namespace PlaywrightTests.Tests;
 
 [TestFixture]
-public class HomePageTests : PageTest
+public class HomePageTests : PlaywrightTests.Utils.ArtifactPageTest
 {
     private HomePage _home = null!;
    //

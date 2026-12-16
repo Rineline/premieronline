@@ -18,7 +18,7 @@ public abstract class ApiTestBase
 
 {
 
-    protected const string BaseUrl = "https://dev.emeli.in.ua/wp-json/wp/v2/";
+    protected static string BaseUrl => PlaywrightTests.Config.ApiConfig.BaseUrl;
 
     protected const string Posts = "posts";
  
@@ -26,11 +26,11 @@ public abstract class ApiTestBase
 
     private static readonly string Username = 
 
-        Environment.GetEnvironmentVariable("WP_USER") ?? "your_username";
+        PlaywrightTests.Config.ApiConfig.Username;
 
     private static readonly string Password =
 
-        Environment.GetEnvironmentVariable("WP_APP_PASSWORD") ?? "your_application_password";
+        PlaywrightTests.Config.ApiConfig.Password;
  
     private IPlaywright _playwright = null!;
 

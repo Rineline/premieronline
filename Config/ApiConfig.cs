@@ -1,12 +1,10 @@
-using DotNetEnv;
-
 namespace PlaywrightTests.Config;
 
 public static class ApiConfig
 {
     static ApiConfig()
     {
-        Env.NoClobber().TraversePath().Load(".env.api");
+        TestConfig.LoadLocalEnvironment(".env.api");
     }
 
     public static string BaseUrl => Get("WP_BASE_URL");

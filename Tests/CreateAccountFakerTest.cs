@@ -7,7 +7,7 @@ using PlaywrightTests.Helper;
 namespace PlaywrightTests.Tests;
 
 [TestFixture]
-public class CreateAccountFakerTests : PageTest
+public class CreateAccountFakerTests : PlaywrightTests.Utils.ArtifactPageTest
 {
     private HomePage _home = null!;
     private CreateAccountPage _create = null!;
@@ -44,8 +44,6 @@ public class CreateAccountFakerTests : PageTest
         TestContext.Out.WriteLine($"Email: {user.Email}");
         TestContext.Out.WriteLine($"First Name: {user.FirstName}");
         TestContext.Out.WriteLine($"Last Name: {user.LastName}");
-        TestContext.Out.WriteLine($"Password: {user.Password}");
-        TestContext.Out.WriteLine($"Repeat Password: {user.Password}");
     }
 
 

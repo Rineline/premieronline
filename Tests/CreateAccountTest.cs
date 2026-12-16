@@ -8,7 +8,7 @@ using PlaywrightTests.Helper;
 namespace PlaywrightTests.Tests;
 
 [TestFixture]
-public class CreateAccountTests : PageTest
+public class CreateAccountTests : PlaywrightTests.Utils.ArtifactPageTest
 {
     private HomePage _home = null!;
     private CreateAccountPage _create = null!;

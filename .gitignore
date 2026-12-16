@@ -4,3 +4,10 @@
 .env*
 Helper/testdata.json
 **/*.feature.cs
+
+.github/scripts/__pycache__/
+/safe-results/
+/collected/
+/report/
+
+!CI.md
